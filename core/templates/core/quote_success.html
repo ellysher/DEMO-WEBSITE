@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}Quote Request Submitted{% endblock %}
+
+{% block content %}
+<section class="min-h-screen bg-gradient-to-br from-solar-navy to-blue-900 flex items-center justify-center py-20">
+  <div class="bg-white rounded-2xl shadow-2xl p-10 max-w-lg w-full text-center">
+    
+    <!-- Success Icon -->
+    <div class="flex justify-center mb-6">
+      <svg class="w-20 h-20 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+              d="M9 12l2 2l4-4m6 2a9 9 0 11-18 0a9 9 0 0118 0z"/>
+      </svg>
+    </div>
+
+    <!-- Success Message -->
+    <h2 class="text-3xl font-bold text-solar-navy mb-4">Thank You!</h2>
+    <p class="text-gray-600 mb-6">
+      Your request for a free solar quote has been submitted successfully.  
+      Our team will contact you soon with a customized solar solution.
+    </p>
+
+    <!-- Button back to homepage -->
+    <a href="{% url 'get_quote' %}" 
+       class="inline-block bg-solar-orange hover:bg-orange-600 text-white font-semibold px-6 py-3 rounded-lg shadow-lg transition duration-300">
+       Request Another Quote
+    </a>
+
+    <a href="/" 
+       class="ml-3 inline-block border border-solar-orange text-solar-orange hover:bg-solar-orange hover:text-white font-semibold px-6 py-3 rounded-lg shadow-lg transition duration-300">
+       Back to Home
+    </a>
+
+  </div>
+</section>
+{% endblock %}

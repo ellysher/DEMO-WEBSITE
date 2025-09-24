@@ -1,0 +1,97 @@
+{% extends 'base.html' %}
+{% load humanize %}
+
+{% block content %}
+<div class="container mx-auto px-4 py-10" style="padding-top: 100px;">
+    <div class="bg-white rounded-2xl shadow-md overflow-hidden max-w-3xl mx-auto">
+        <!-- Removed fixed height and object-cover to show full image -->
+        <img src="{{ product.image.url }}" alt="{{ product.name }}" class="w-full object-contain max-h-96">
+
+        <div class="p-6">
+            <h1 class="text-2xl font-bold text-gray-800">{{ product.name }}</h1>
+            <p class="text-green-600 font-bold text-lg mt-2">
+                Ksh {{ product.price|floatformat:0|intcomma }}
+            </p>
+
+            <!-- Add to Cart Form -->
+            <form action="{% url 'cart_add' product.id %}" method="post" class="mt-4 flex items-center gap-3">
+                {% csrf_token %}
+                {{ form.media }}
+                <input type="number" name="quantity" value="1" min="1"
+                       class="w-20 border rounded px-2 py-1">
+                <button type="submit" 
+                        class="w-full bg-gradient-to-r from-blue-600 to-blue-700 text-white font-bold py-5 px-8 rounded-2xl hover:from-blue-700 hover:to-blue-800 transform hover:scale-[1.02] transition-all duration-200 shadow-xl hover:shadow-2xl text-lg">
+                    <span class="flex items-center justify-center gap-3">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4m0 0L7 13m0 0l-2.5 5M7 13l2.5 5m6-5v6a2 2 0 11-4 0v-6m4 0V9a2 2 0 10-4 0v4.01"></path>
+                        </svg>
+                        Add to Cart
+                    </span>
+                </button>
+            </form>
+
+            <!-- Bullet points from description -->
+               <p class="text-gray-600 mt-2 text-sm flex-grow">{{ product.description|safe }}</p>
+
+            <div class="mt-6">
+                <a href="javascript:history.back()" class="text-blue-600 hover:underline">← Back to Products</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <!-- Related Products -->
+    {% if related_products %}
+        <section class="mt-16">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">You Might Also Like</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Discover more amazing products that complement your selection</p>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                {% for item in related_products %}
+                <a href="{% url 'product_detail' item.pk item.slug %}" 
+                   class="group bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transform hover:scale-[1.02] transition-all duration-300">
+                    <div class="aspect-square overflow-hidden bg-gray-50">
+                        <img src="{{ item.image.url }}" alt="{{ item.name }}" 
+                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-semibold text-lg text-gray-900 mb-2 group-hover:text-blue-600 transition-colors">
+                            {{ item.name }}
+                        </h3>
+                        <div class="flex items-center justify-between">
+                            <span class="text-emerald-600 font-bold text-lg">
+                                Ksh {{ item.price|floatformat:0|intcomma }}
+                            </span>
+                            <div class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center group-hover:bg-blue-600 transition-colors">
+                                <svg class="w-4 h-4 text-blue-600 group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+                {% endfor %}
+            </div>
+        </section>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Added JavaScript for quantity controls -->
+<script>
+function incrementQuantity() {
+    const input = document.getElementById('quantity');
+    input.value = parseInt(input.value) + 1;
+}
+
+function decrementQuantity() {
+    const input = document.getElementById('quantity');
+    if (parseInt(input.value) > 1) {
+        input.value = parseInt(input.value) - 1;
+    }
+}
+</script>
+{% endblock %}
+

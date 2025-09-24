@@ -1,0 +1,13 @@
+# Django
+*.pyc
+__pycache__/
+
+staticfiles/
+data.json
+# Virtual environment
+venv/
+*.env
+
+# IDE / Editor
+.vscode/
+.idea/

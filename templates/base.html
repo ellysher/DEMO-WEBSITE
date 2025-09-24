@@ -1,0 +1,365 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zaion Solar Kenya</title>
+    <link rel="icon" href="{% static 'favicon.ico' %}" type="image/x-icon">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'solar-orange': '#FF6B35',
+                        'solar-navy': '#1E3A8A',
+                        'navy': '#001F54',
+                        'orangeBrand': '#FF7F11',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+
+<body class="font-sans text-gray-800">
+           {% if messages %}
+            <div class="messages-container fixed top-20 right-4 z-50 space-y-2">
+                {% for message in messages %}
+                    <div class="message bg-green-500 text-white px-4 py-2 rounded shadow transition-opacity duration-500">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+
+    
+
+  <!-- Navigation -->
+<nav class="bg-white shadow-lg fixed w-full z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-16">
+            
+            <!-- Logo -->
+            <div class="flex items-center">
+                <img src="/media/Zaion logo.png" alt="Zaion Solar Kenya Logo" class="h-16 w-16 mr-2">
+                <span class="text-2xl font-bold text-orange-600">Zaion Solar Kenya</span>
+            </div>
+            
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="{% url 'homepage' %}" class="text-solar-orange hover:text-solar-navy transition duration-300 text-lg font-bold">Home</a>
+                
+                <!-- Products Dropdown -->
+                <div class="relative group">
+                    <a href="{% url 'product_categories' %}" class="text-solar-orange hover:text-solar-navy transition duration-300 text-lg font-bold flex items-center">
+                        Products
+                        <svg class="ml-1 w-4 h-4 transform group-hover:rotate-180 transition duration-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </a>
+                    <!-- Dropdown Menu -->
+                    <div class="absolute left-0 mt-2 w-56 bg-white rounded-lg shadow-lg opacity-0 group-hover:opacity-100 invisible group-hover:visible transition duration-300 pointer-events-none group-hover:pointer-events-auto">
+                        <ul class="py-2">
+                            <li><a href="{% url 'category_products' 'panels' %}" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Solar Panels</a></li>
+                            <li><a href="{% url 'category_products' 'solar_batteries' %}" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Batteries</a></li>
+                            <li><a href="{% url 'category_products' 'inverters' %}" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Inverters</a></li>
+                            <li><a href="{% url 'category_products' 'solar_lighting' %}" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Solar Lighting</a></li>
+                            <li><a href="{% url 'category_products' 'solar_water_heaters' %}" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Water Heaters</a></li>
+                            <li><a href="{% url 'category_products' 'water_pumps' %}" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Water Pumps</a></li>
+                            <li><a href="{% url 'category_products' 'accessories' %}" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Accessories</a></li>
+                            <li><a href="{% url 'category_products' 'full_kits' %}" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Solar Full Kits</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <a href="{% url 'project_list' %}" class="text-solar-orange hover:text-solar-navy transition duration-300 text-lg font-bold">Projects</a>
+                <a href="{% url 'blog_list' %}" class="text-solar-orange hover:text-solar-navy transition duration-300 text-lg font-bold">Blog</a>
+                <a href="{% url 'get_quote' %}" class="bg-solar-orange text-white px-4 py-2 rounded-lg hover:bg-orange-600 transition duration-300">Get Quote</a>
+
+                {% if request.user.is_staff %}
+                    <a href="{% url 'add_product' %}" class="bg-solar-navy text-white px-4 py-2 rounded-lg hover:bg-orange-600 transition duration-300">Add Product</a>
+                    <a href="{% url 'add_project' %}" class="bg-solar-navy text-white px-4 py-2 rounded-lg hover:bg-orange-600 transition duration-300">Add Project</a>
+                    <a href="{% url 'add_blog' %}" class="bg-solar-navy text-white px-4 py-2 rounded-lg hover:bg-orange-600 transition duration-300">Add Blog</a>
+                {% endif %}
+
+                <!-- Cart Icon (Desktop) -->
+                <a href="{% url 'cart_detail' %}" class="relative flex items-center">
+                    <i data-lucide="shopping-cart" class="w-6 h-6 text-solar-navy"></i>
+                    {% if cart|length > 0 %}
+                        <span class="absolute -top-2 -right-2 bg-red-500 text-white text-xs font-bold rounded-full px-1">
+                            {{ cart|length }}
+                        </span>
+                    {% endif %}
+                </a>
+            </div>
+            
+            <!-- Mobile Menu Button + Cart Icon -->
+            <div class="md:hidden flex items-center space-x-4">
+                <!-- Cart Icon (Mobile - always visible) -->
+                <a href="{% url 'cart_detail' %}" class="relative flex items-center">
+                    <i data-lucide="shopping-cart" class="w-6 h-6 text-solar-navy"></i>
+                    {% if cart|length > 0 %}
+                        <span class="absolute -top-2 -right-2 bg-red-500 text-white text-xs font-bold rounded-full px-1">
+                            {{ cart|length }}
+                        </span>
+                    {% endif %}
+                </a>
+
+                <!-- Hamburger Button -->
+                <button id="menu-btn" class="text-solar-navy">
+                    <i data-lucide="menu" class="h-6 w-6"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Menu (hidden by default) -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white shadow-lg">
+        <a href="{% url 'homepage' %}" class="block px-4 py-2 text-solar-navy hover:bg-gray-100">Home</a>
+
+        <!-- Products Mobile Dropdown -->
+        <div class="border-t border-gray-200">
+            <button class="w-full text-left px-4 py-2 text-solar-navy hover:bg-gray-100 flex justify-between items-center" onclick="document.getElementById('mobile-products').classList.toggle('hidden')">
+                Products
+                <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+            </button>
+            <div id="mobile-products" class="hidden pl-6">
+                <a href="{% url 'category_products' 'panels' %}" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Solar Panels</a>
+                <a href="{% url 'category_products' 'solar_batteries' %}" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Batteries</a>
+                <a href="{% url 'category_products' 'inverters' %}" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Inverters</a>
+                <a href="{% url 'category_products' 'solar_lighting' %}" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Solar Lighting</a>
+                <a href="{% url 'category_products' 'solar_water_heaters' %}" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Water Heaters</a>
+                <a href="{% url 'category_products' 'water_pumps' %}" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Water Pumps</a>
+                <a href="{% url 'category_products' 'accessories' %}" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Accessories</a>
+                <a href="{% url 'category_products' 'full-kits' %}" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Solar Full Kits</a>
+            </div>
+        </div>
+
+        <a href="{% url 'project_list' %}" class="block px-4 py-2 text-solar-navy hover:bg-gray-100">Projects</a>
+        <a href="{% url 'blog_list' %}" class="block px-4 py-2 text-solar-navy hover:bg-gray-100">Blog</a>
+        <a href="{% url 'get_quote' %}" class="block px-4 py-2 bg-solar-orange text-white hover:bg-orange-600">Get Quote</a>
+
+        {% if request.user.is_staff %}
+            <a href="{% url 'add_product' %}" class="block px-4 py-2 bg-solar-navy text-white hover:bg-orange-600">Add Product</a>
+            <a href="{% url 'add_project' %}" class="block px-4 py-2 bg-solar-navy text-white hover:bg-orange-600">Add Project</a>
+            <a href="{% url 'add_blog' %}" class="block px-4 py-2 bg-solar-navy text-white hover:bg-orange-600">Add Blog</a>
+        {% endif %}
+    </div>
+</nav>
+
+
+
+    <!-- Page Content -->
+    <main class="pt-16">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <!-- Partners Section -->
+<section class="bg-white py-12">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h2 class="text-center text-2xl font-bold mb-8">Our Partners</h2>
+    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-6">
+      
+      <!-- Logo 1 -->
+      <div class="flex justify-center">
+        <img src="{% static 'images/renergy.png' %}" alt="Partner 1" class="h-16 object-contain">
+      </div>
+
+      <!-- Logo 2 -->
+      <div class="flex justify-center">
+        <img src="{% static 'images/SRNE.jpg' %}" alt="Partner 2" class="h-16 object-contain">
+      </div>
+
+      <!-- Logo 3 -->
+      <div class="flex justify-center">
+        <img src="{% static 'images/LIVOLTEK.jpg' %}" alt="Partner 3" class="h-16 object-contain">
+      </div>
+
+      <!-- Logo 4 -->
+      <div class="flex justify-center">
+        <img src="{% static 'images/deye.png' %}" alt="Partner 4" class="h-16 object-contain">
+      </div>
+
+      <!-- Logo 5 -->
+      <div class="flex justify-center">
+        <img src="{% static 'images/TRINA.png' %}" alt="Partner 5" class="h-16 object-contain">
+      </div>
+
+      <!-- Logo 6 -->
+      <div class="flex justify-center">
+        <img src="{% static 'images/JINKO.png' %}" alt="Partner 6" class="h-16 object-contain">
+      </div>
+
+      <!-- Logo 7 -->
+      <div class="flex justify-center">
+        <img src="{% static 'images/JA.jpg' %}" alt="Partner 7" class="h-16 object-contain">
+      </div>
+
+      <!-- Logo 8 -->
+      <div class="flex justify-center">
+        <img src="{% static 'images/must.png' %}" alt="Partner 8" class="h-16 object-contain">
+      </div>
+
+      <!-- Logo 9 -->
+      <div class="flex justify-center">
+        <img src="{% static 'images/longi.png' %}" alt="Partner 9" class="h-16 object-contain">
+      </div>
+
+      <!-- Logo 10 -->
+      <div class="flex justify-center">
+        <img src="{% static 'images/solis.jpg' %}" alt="Partner 10" class="h-16 object-contain">
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+    <!-- Footer -->
+    <footer class="bg-black text-white py-12 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div>
+                    <div class="flex items-center mb-4">
+                        <i data-lucide="sun" class="h-8 w-8 text-solar-orange mr-2"></i>
+                        <span class="text-2xl font-bold">Zaion Solar Kenya</span>
+                    </div>
+                    <p class="text-solar-orange mb-4">
+                        Leading provider of premium solar energy solutions with over 13 years of experience and 500+ successful installations.
+                    </p>
+                    <p> Follow our social media pages</p>
+                    <div class="flex space-x-4">
+                        <a href="https://www.facebook.com/people/ZAION-SOLAR/100090862945380/" class="text-gray-400 hover:text-solar-orange transition duration-300">
+                            <i data-lucide="facebook" class="h-6 w-6"></i>
+                        </a>
+                        <!-- <a href="#" class="text-gray-400 hover:text-solar-orange transition duration-300">
+                            <i data-lucide="twitter" class="h-6 w-6"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-solar-orange transition duration-300">
+                            <i data-lucide="linkedin" class="h-6 w-6"></i>
+                        </a> -->
+                        <a href="https://www.instagram.com/zaion_solarkenya/reels/" class="text-gray-500 hover:text-solar-orange transition duration-300">
+                            <i data-lucide="instagram" class="h-6 w-6"></i>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Services</h4>
+                    <ul class="space-y-2 text-solar-orange">
+                        <li><a href="{% url 'product_categories' %}" class="hover:text-white transition duration-300">Premium Solar Products</a></li>
+                        <li><a href="#" class="hover:text-white transition duration-300">Solar Panel Installation</a></li>                   
+                        <li><a href="{% url 'get_quote' %}" class="hover:text-white transition duration-300">Free Quotation and Consultation</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Products</h4>
+                    <ul class="space-y-2 text-solar-orange">
+                        <li><a href="{% url 'category_products' 'solar_panels' %}" class="hover:text-white transition duration-300">Solar Panels</a></li>
+                        <li><a href="{% url 'category_products' 'solar_batteries' %}" class="hover:text-white transition duration-300">Batteries</a></li>                   
+                        <li><a href="{% url 'category_products' 'inverters' %}" class="hover:text-white transition duration-300">Inverters</a></li>
+                        <li><a href="{% url 'category_products' 'full_kits' %}" class="hover:text-white transition duration-300">Solar Full Kits</a></li>
+                        <li><a href="{% url 'category_products' 'solar_water_heaters' %}" class="hover:text-white transition duration-300">Water Heaters</a></li>                   
+                        <li><a href="{% url 'category_products' 'water_pumps' %}" class="hover:text-white transition duration-300">Water Pumps</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Company</h4>
+                    <ul class="space-y-2 text-solar-orange">
+                        <li><a href="{% url 'homepage' %}" class="hover:text-white transition duration-300">About Us</a></li>
+                        <li><a href="{% url 'our_team' %}" class="hover:text-white transition duration-300">Our Team</a></li>                        
+                        <li><a href="{% url 'blog_list' %}" class="hover:text-white transition duration-300">Blog</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Contact Info</h4>
+                    <ul class="space-y-2 text-solar-orange">
+                        <li> 📧 Email: 
+                            <a href="mailto:info@zaionsolarkenya.co.ke" class="hover:text-white transition">
+                                info@zaionsolarkenya.co.ke
+                            </a>
+                        </li>
+                        <li> 📞 Phone: 
+                            <a href="tel:+254711269679" class="hover:text-white transition">0711 269 679</a> | 
+                            <a href="tel:+254719265762" class="hover:text-white transition">0719 265 762</a> <br>
+                            <a href="tel:+254741465850" class="hover:text-white transition">0741 465 850</a>
+                        </li>
+                        <li> 💬 WhatsApp: 
+                            <a href="https://wa.me/254711269679" target="_blank" class="hover:text-white transition">0711 269 679</a> | 
+                            
+                        <li> 📍 Address: Thiha Plaza <br> 1st Floor, Shop F7 <br> Duruma Road, Nairobi</li>
+                        <li> 🕒 Hours: Mon-Sat: 8AM-6PM</li>
+                    </ul>
+                </div>
+
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-white">
+                <p>
+                    &copy; 2025 Zaion Solar Kenya. All rights reserved. | 
+                    <a href="{% url 'privacy_policy' %}" class="text-blue-400 hover:underline">Privacy Policy</a> | 
+                    <a href="{% url 'terms_of_service' %}" class="text-blue-400 hover:underline">Terms of Service</a> |  
+                    <a href="{% url 'return_policy' %}" class="text-blue-400 hover:underline">Return & Refund Policy</a>
+                </p>
+            </div>
+
+        </div>
+    </footer>
+
+    
+    <!-- Floating WhatsApp Button -->
+            <!-- <a href="https://wa.me/254711269679" 
+            target="_blank" 
+            class="fixed bottom-6 right-6 bg-green-500 hover:bg-green-600 text-white p-3 rounded-full shadow-lg transition duration-300 z-50 flex items-center justify-center">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M20.52 3.48A11.9 11.9 0 0 0 12 0C5.37 0 0 5.37 0 12c0 2.11.55 4.17 1.59 6L0 24l6.16-1.58A11.94 11.94 0 0 0 12 24c6.63 0 12-5.37 12-12 0-3.19-1.24-6.2-3.48-8.52zM12 22a9.93 9.93 0 0 1-5.06-1.37l-.36-.21-3.66.94.98-3.57-.23-.37A9.94 9.94 0 1 1 22 12c0 5.52-4.48 10-10 10zm5.22-7.44c-.28-.14-1.65-.81-1.9-.9-.26-.1-.45-.14-.64.14-.19.28-.74.9-.91 1.09-.17.19-.34.21-.62.07-.28-.14-1.18-.44-2.25-1.41-.83-.74-1.39-1.65-1.55-1.93-.16-.28-.02-.43.12-.57.13-.13.28-.34.42-.51.14-.17.19-.28.28-.47.09-.19.05-.35-.02-.49-.07-.14-.64-1.54-.88-2.11-.23-.55-.46-.47-.64-.48-.17-.01-.37-.01-.57-.01-.2 0-.52.07-.79.35s-1.04 1.02-1.04 2.49c0 1.47 1.07 2.89 1.22 3.09.15.19 2.1 3.21 5.08 4.5.71.31 1.26.5 1.69.64.71.23 1.36.2 1.87.12.57-.08 1.65-.67 1.89-1.31.23-.64.23-1.19.16-1.31-.07-.11-.26-.18-.54-.32z"/>
+                </svg>
+            </a> -->
+
+
+
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Mobile menu toggle
+        const menuBtn = document.getElementById("menu-btn");
+        const mobileMenu = document.getElementById("mobile-menu");
+
+        menuBtn.addEventListener("click", () => {
+            mobileMenu.classList.toggle("hidden");
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+    <script>
+        // Auto-hide flash messages after 4 seconds
+        setTimeout(() => {
+            document.querySelectorAll('.message').forEach(el => {
+                el.classList.add('opacity-0'); // fade out
+                setTimeout(() => el.remove(), 500); // then remove from DOM
+            });
+        }, 3000);
+    </script>
+    
+</body>
+</html>

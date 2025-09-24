@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zaion Solar Kenya</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'solar-orange': '#FF6B35',
+                        'solar-navy': '#1E3A8A',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-sans text-gray-800">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg fixed w-full z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <i data-lucide="sun" class="h-8 w-8 text-solar-orange mr-2"></i>
+                    <span class="text-2xl font-bold text-solar-navy">Zaion Solar Kenya</span>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#home" class="text-solar-navy hover:text-solar-orange transition duration-300">Home</a>
+                        <a href="{% url 'product_categories' %}" class="text-solar-navy hover:text-solar-orange transition duration-300">Products</a>
+                        <a href="#solutions" class="text-solar-navy hover:text-solar-orange transition duration-300">Solutions</a>
+                        <a href="#blog" class="text-solar-navy hover:text-solar-orange transition duration-300">Blog</a>
+                        <a href="{% url 'get_quote' %}" class="bg-solar-orange text-white px-4 py-2 rounded-lg hover:bg-orange-600 transition duration-300">Get Quote</a>
+                    </div>
+                </div>
+                <div class="md:hidden">
+                    <button class="text-solar-navy">
+                        <i data-lucide="menu" class="h-6 w-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="pt-16 bg-gradient-to-br from-blue-50 to-orange-50 min-h-screen flex items-center">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="space-y-8">
+                    <h1 class="text-4xl md:text-6xl font-bold text-solar-navy leading-tight">
+                        Save Up to <span class="text-solar-orange">90%</span> on Your Energy Bills
+                    </h1>
+                    <p class="text-xl text-gray-600 leading-relaxed">
+                        Transform your home with premium solar panels and professional installation. Join thousands of homeowners who've made the switch to clean, affordable energy.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <button class="bg-solar-orange text-white px-8 py-4 rounded-lg text-lg font-semibold hover:bg-orange-600 transition duration-300 shadow-lg">
+                            Get Free Quote
+                        </button>
+                        <button class="border-2 border-solar-navy text-solar-navy px-8 py-4 rounded-lg text-lg font-semibold hover:bg-solar-navy hover:text-white transition duration-300">
+                            Schedule Consultation
+                        </button>
+                    </div>
+                    <div class="flex items-center space-x-8 text-sm text-gray-600">
+                        <div class="flex items-center">
+                            <i data-lucide="check-circle" class="h-5 w-5 text-green-500 mr-2"></i>
+                            <span>25-Year Warranty</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i data-lucide="check-circle" class="h-5 w-5 text-green-500 mr-2"></i>
+                            <span>Licensed & Insured</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i data-lucide="check-circle" class="h-5 w-5 text-green-500 mr-2"></i>
+                            <span>Free Installation</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative">
+                    <img src="/placeholder.svg?height=600&width=800" alt="Solar panels on modern home" class="rounded-lg shadow-2xl">
+                    <div class="absolute -bottom-6 -left-6 bg-white p-6 rounded-lg shadow-lg">
+                        <div class="text-2xl font-bold text-solar-orange">$2,400</div>
+                        <div class="text-sm text-gray-600">Average Annual Savings</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-solar-navy mb-4">Our Solar Solutions</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">From premium solar products to expert installation, we provide end-to-end solar solutions for your home or business.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-gradient-to-br from-blue-50 to-white p-8 rounded-xl shadow-lg hover:shadow-xl transition duration-300">
+                    <div class="bg-solar-orange p-3 rounded-lg w-fit mb-6">
+                        <i data-lucide="zap" class="h-8 w-8 text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-solar-navy mb-4">Solar Panel Installation</h3>
+                    <p class="text-gray-600 mb-6">Professional installation of high-efficiency solar panels with 25-year performance warranty and monitoring system.</p>
+                    <ul class="space-y-2 text-sm text-gray-600">
+                        <li class="flex items-center"><i data-lucide="check" class="h-4 w-4 text-green-500 mr-2"></i>Site assessment & design</li>
+                        <li class="flex items-center"><i data-lucide="check" class="h-4 w-4 text-green-500 mr-2"></i>Permit handling</li>
+                        <li class="flex items-center"><i data-lucide="check" class="h-4 w-4 text-green-500 mr-2"></i>Grid connection</li>
+                    </ul>
+                </div>
+                <div class="bg-gradient-to-br from-orange-50 to-white p-8 rounded-xl shadow-lg hover:shadow-xl transition duration-300">
+                    <div class="bg-solar-navy p-3 rounded-lg w-fit mb-6">
+                        <i data-lucide="battery" class="h-8 w-8 text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-solar-navy mb-4">Energy Storage Systems</h3>
+                    <p class="text-gray-600 mb-6">Advanced battery storage solutions to maximize your energy independence and backup power capabilities.</p>
+                    <ul class="space-y-2 text-sm text-gray-600">
+                        <li class="flex items-center"><i data-lucide="check" class="h-4 w-4 text-green-500 mr-2"></i>Backup power protection</li>
+                        <li class="flex items-center"><i data-lucide="check" class="h-4 w-4 text-green-500 mr-2"></i>Peak shaving capabilities</li>
+                        <li class="flex items-center"><i data-lucide="check" class="h-4 w-4 text-green-500 mr-2"></i>Smart energy management</li>
+                    </ul>
+                </div>
+                <div class="bg-gradient-to-br from-green-50 to-white p-8 rounded-xl shadow-lg hover:shadow-xl transition duration-300">
+                    <div class="bg-solar-orange p-3 rounded-lg w-fit mb-6">
+                        <i data-lucide="settings" class="h-8 w-8 text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-solar-navy mb-4">Maintenance & Support</h3>
+                    <p class="text-gray-600 mb-6">Comprehensive maintenance services and 24/7 monitoring to ensure optimal system performance.</p>
+                    <ul class="space-y-2 text-sm text-gray-600">
+                        <li class="flex items-center"><i data-lucide="check" class="h-4 w-4 text-green-500 mr-2"></i>Performance monitoring</li>
+                        <li class="flex items-center"><i data-lucide="check" class="h-4 w-4 text-green-500 mr-2"></i>Regular maintenance</li>
+                        <li class="flex items-center"><i data-lucide="check" class="h-4 w-4 text-green-500 mr-2"></i>24/7 customer support</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section id="benefits" class="py-20 bg-gradient-to-r from-solar-navy to-blue-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-white mb-4">Why Choose Solar Energy?</h2>
+                <p class="text-xl text-blue-100 max-w-3xl mx-auto">Discover the powerful benefits of switching to clean, renewable solar energy for your home or business.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="text-center">
+                    <div class="bg-solar-orange p-4 rounded-full w-20 h-20 mx-auto mb-6 flex items-center justify-center">
+                        <i data-lucide="dollar-sign" class="h-10 w-10 text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-4">Massive Cost Savings</h3>
+                    <p class="text-blue-100 leading-relaxed">Save up to 90% on your electricity bills and increase your property value by an average of 4%.</p>
+                    <div class="mt-4 text-solar-orange font-bold text-lg">Average savings: $2,400/year</div>
+                </div>
+                <div class="text-center">
+                    <div class="bg-solar-orange p-4 rounded-full w-20 h-20 mx-auto mb-6 flex items-center justify-center">
+                        <i data-lucide="leaf" class="h-10 w-10 text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-4">Environmental Impact</h3>
+                    <p class="text-blue-100 leading-relaxed">Reduce your carbon footprint by 3-4 tons of CO2 annually - equivalent to planting 100+ trees.</p>
+                    <div class="mt-4 text-solar-orange font-bold text-lg">100% Clean Energy</div>
+                </div>
+                <div class="text-center">
+                    <div class="bg-solar-orange p-4 rounded-full w-20 h-20 mx-auto mb-6 flex items-center justify-center">
+                        <i data-lucide="home" class="h-10 w-10 text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-4">Energy Independence</h3>
+                    <p class="text-blue-100 leading-relaxed">Generate your own power and protect yourself from rising utility costs and power outages.</p>
+                    <div class="mt-4 text-solar-orange font-bold text-lg">25-Year Warranty</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-4xl font-bold text-solar-navy mb-6">Trusted Solar Experts Since 2010</h2>
+                    <p class="text-lg text-gray-600 mb-6 leading-relaxed">
+                        With over 13 years of experience and 5,000+ successful installations, SolarTech Solutions is your trusted partner for premium solar energy systems. Our certified technicians and engineers ensure every installation meets the highest standards of quality and performance.
+                    </p>
+                    <div class="grid grid-cols-2 gap-6 mb-8">
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-solar-orange mb-2">5,000+</div>
+                            <div class="text-gray-600">Installations</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-solar-orange mb-2">13+</div>
+                            <div class="text-gray-600">Years Experience</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-solar-orange mb-2">98%</div>
+                            <div class="text-gray-600">Customer Satisfaction</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-solar-orange mb-2">25</div>
+                            <div class="text-gray-600">Year Warranty</div>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-4">
+                        <div class="bg-white p-3 rounded-lg shadow-md">
+                            <img src="/placeholder.svg?height=60&width=120" alt="NABCEP Certified" class="h-12">
+                        </div>
+                        <div class="bg-white p-3 rounded-lg shadow-md">
+                            <img src="/placeholder.svg?height=60&width=120" alt="BBB A+ Rating" class="h-12">
+                        </div>
+                        <div class="bg-white p-3 rounded-lg shadow-md">
+                            <img src="/placeholder.svg?height=60&width=120" alt="Top Contractor" class="h-12">
+                        </div>
+                    </div>
+                </div>
+                <div class="relative">
+                    <img src="/placeholder.svg?height=600&width=600" alt="Professional installation team" class="rounded-lg shadow-xl">
+                    <div class="absolute top-4 right-4 bg-solar-orange text-white p-4 rounded-lg">
+                        <div class="text-2xl font-bold">A+</div>
+                        <div class="text-sm">BBB Rating</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-solar-navy mb-4">What Our Customers Say</h2>
+                <p class="text-xl text-gray-600">Join thousands of satisfied customers who've made the switch to solar.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-gradient-to-br from-blue-50 to-white p-8 rounded-xl shadow-lg">
+                    <div class="flex items-center mb-4">
+                        <div class="flex text-yellow-400">
+                            <i data-lucide="star" class="h-5 w-5 fill-current"></i>
+                            <i data-lucide="star" class="h-5 w-5 fill-current"></i>
+                            <i data-lucide="star" class="h-5 w-5 fill-current"></i>
+                            <i data-lucide="star" class="h-5 w-5 fill-current"></i>
+                            <i data-lucide="star" class="h-5 w-5 fill-current"></i>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-6 italic">"Our electricity bill went from $300/month to just $25! The installation was professional and the team explained everything clearly. Best investment we've made for our home."</p>
+                    <div class="flex items-center">
+                        <img src="/placeholder.svg?height=50&width=50" alt="Sarah Johnson" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <div class="font-semibold text-solar-navy">Sarah Johnson</div>
+                            <div class="text-sm text-gray-500">Homeowner, Austin TX</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-gradient-to-br from-orange-50 to-white p-8 rounded-xl shadow-lg">
+                    <div class="flex items-center mb-4">
+                        <div class="flex text-yellow-400">
+                            <i data-lucide="star" class="h-5 w-5 fill-current"></i>
+                            <i data-lucide="star" class="h-5 w-5 fill-current"></i>
+                            <i data-lucide="star" class="h-5 w-5 fill-current"></i>
+                            <i data-lucide="star" class="h-5 w-5 fill-current"></i>
+                            <i data-lucide="star" class="h-5 w-5 fill-current"></i>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-6 italic">"The entire process was seamless from quote to installation. The system has been performing even better than projected. Highly recommend SolarTech Solutions!"</p>
+                    <div class="flex items-center">
+                        <img src="/placeholder.svg?height=50&width=50" alt="Mike Chen" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <div class="font-semibold text-solar-navy">Mike Chen</div>
+                            <div class="text-sm text-gray-500">Business Owner, Dallas TX</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-gradient-to-br from-green-50 to-white p-8 rounded-xl shadow-lg">
+                    <div class="flex items-center mb-4">
+                        <div class="flex text-yellow-400">
+                            <i data-lucide="star" class="h-5 w-5 fill-current"></i>
+                            <i data-lucide="star" class="h-5 w-5 fill-current"></i>
+                            <i data-lucide="star" class="h-5 w-5 fill-current"></i>
+                            <i data-lucide="star" class="h-5 w-5 fill-current"></i>
+                            <i data-lucide="star" class="h-5 w-5 fill-current"></i>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-6 italic">"Amazing customer service and quality installation. Our home value increased and we're saving over $200/month. The monitoring app is fantastic too!"</p>
+                    <div class="flex items-center">
+                        <img src="/placeholder.svg?height=50&width=50" alt="Lisa Rodriguez" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <div class="font-semibold text-solar-navy">Lisa Rodriguez</div>
+                            <div class="text-sm text-gray-500">Homeowner, Houston TX</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-gradient-to-br from-solar-navy to-blue-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <div class="text-white">
+                    <h2 class="text-4xl font-bold mb-6">Ready to Go Solar?</h2>
+                    <p class="text-xl text-blue-100 mb-8 leading-relaxed">
+                        Get your free, no-obligation solar consultation today. Our experts will assess your property and provide a customized solar solution that maximizes your savings.
+                    </p>
+                    <div class="space-y-6">
+                        <div class="flex items-center">
+                            <div class="bg-solar-orange p-3 rounded-lg mr-4">
+                                <i data-lucide="phone" class="h-6 w-6 text-white"></i>
+                            </div>
+                            <div>
+                                <div class="font-semibold">Call Us Today</div>
+                                <div class="text-blue-100">(555) 123-SOLAR</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="bg-solar-orange p-3 rounded-lg mr-4">
+                                <i data-lucide="mail" class="h-6 w-6 text-white"></i>
+                            </div>
+                            <div>
+                                <div class="font-semibold">Email Us</div>
+                                <div class="text-blue-100">info@solartechsolutions.com</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="bg-solar-orange p-3 rounded-lg mr-4">
+                                <i data-lucide="map-pin" class="h-6 w-6 text-white"></i>
+                            </div>
+                            <div>
+                                <div class="font-semibold">Visit Our Showroom</div>
+                                <div class="text-blue-100">123 Solar Street, Austin, TX 78701</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl p-8 shadow-2xl">
+                    <h3 class="text-2xl font-bold text-solar-navy mb-6">Get Your Free Quote</h3>
+                    <form class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">First Name</label>
+                                <input type="text" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-solar-orange focus:border-transparent">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Last Name</label>
+                                <input type="text" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-solar-orange focus:border-transparent">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
+                            <input type="email" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-solar-orange focus:border-transparent">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Phone Number</label>
+                            <input type="tel" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-solar-orange focus:border-transparent">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Property Address</label>
+                            <input type="text" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-solar-orange focus:border-transparent">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Average Monthly Electric Bill</label>
+                            <select class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-solar-orange focus:border-transparent">
+                                <option>Select range...</option>
+                                <option>$50 - $100</option>
+                                <option>$100 - $200</option>
+                                <option>$200 - $300</option>
+                                <option>$300+</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="w-full bg-solar-orange text-white py-4 rounded-lg text-lg font-semibold hover:bg-orange-600 transition duration-300 shadow-lg">
+                            Get My Free Quote
+                        </button>
+                        <p class="text-sm text-gray-500 text-center">
+                            By submitting this form, you agree to our privacy policy and terms of service.
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center mb-4">
+                        <i data-lucide="sun" class="h-8 w-8 text-solar-orange mr-2"></i>
+                        <span class="text-2xl font-bold">SolarTech Solutions</span>
+                    </div>
+                    <p class="text-gray-400 mb-4">Leading provider of premium solar energy solutions with over 13 years of experience and 5,000+ successful installations.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-solar-orange transition duration-300">
+                            <i data-lucide="facebook" class="h-6 w-6"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-solar-orange transition duration-300">
+                            <i data-lucide="twitter" class="h-6 w-6"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-solar-orange transition duration-300">
+                            <i data-lucide="linkedin" class="h-6 w-6"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-solar-orange transition duration-300">
+                            <i data-lucide="instagram" class="h-6 w-6"></i>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Services</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-solar-orange transition duration-300">Solar Panel Installation</a></li>
+                        <li><a href="#" class="hover:text-solar-orange transition duration-300">Energy Storage Systems</a></li>
+                        <li><a href="#" class="hover:text-solar-orange transition duration-300">Maintenance & Support</a></li>
+                        <li><a href="#" class="hover:text-solar-orange transition duration-300">Commercial Solar</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Company</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-solar-orange transition duration-300">About Us</a></li>
+                        <li><a href="#" class="hover:text-solar-orange transition duration-300">Our Team</a></li>
+                        <li><a href="#" class="hover:text-solar-orange transition duration-300">Careers</a></li>
+                        <li><a href="#" class="hover:text-solar-orange transition duration-300">Blog</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Contact Info</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li>(555) 123-SOLAR</li>
+                        <li>info@solartechsolutions.com</li>
+                        <li>123 Solar Street<br>Austin, TX 78701</li>
+                        <li>Mon-Fri: 8AM-6PM<br>Sat: 9AM-4PM</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 SolarTech Solutions. All rights reserved. | Privacy Policy | Terms of Service</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

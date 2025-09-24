@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+{% load humanize %}
+
+{% block content %}
+<div class="mb-5 pt-24 px-4">
+    <h1 class="text-3xl font-bold text-center text-gray-800 mb-10">
+        Available {{ category }}
+    </h1>
+
+    {% if products %}
+        <!-- Reduced gap and added responsive adjustments for better card arrangement -->
+        <!-- Added items-start to prevent cards from stretching across rows -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-4 items-start">
+            {% for product in products %}
+                <!-- Removed h-full and max-w-sm mx-auto to prevent elongation -->
+                <div class="bg-white rounded-2xl shadow-md overflow-hidden 
+                            hover:shadow-lg hover:-translate-y-1 transition duration-300 
+                            flex flex-col">
+                    
+                    <!-- Image clickable -->
+                    <a href="{% url 'product_detail' pk=product.id slug=product.slug %}">
+
+                        <!-- Fixed image height for consistency -->
+                        <img src="{{ product.image.url }}" alt="{{ product.name }}" 
+                             class="h-48 w-full object-cover object-center flex-shrink-0" loading="lazy">
+                    </a>
+                    
+                    <!-- Card content -->
+                    <!-- Removed flex-1 and min-h-0 to prevent stretching, added min-h for consistency -->
+                    <div class="p-4 flex flex-col min-h-[180px]">
+                        <!-- Title clickable -->
+                        <a href="{% url 'product_detail' pk=product.id slug=product.slug %}">
+
+                            <!-- Added line height control for consistent title spacing -->
+                            <h2 class="text-lg font-semibold text-gray-800 hover:text-blue-600 transition leading-tight mb-2">
+                                {{ product.name }}
+                            </h2>
+                        </a>
+
+                        <!-- Description -->
+                        <!-- Fixed height for description to maintain consistency -->
+                        <!-- <p class="text-gray-600 text-sm mb-4 line-clamp-3 overflow-hidden">
+                            {{ product.description|safe|truncatewords:15 }}
+                        </p> -->
+                        
+                        <!-- Footer pinned at bottom -->
+                        <div class="mt-auto space-y-3">
+                            <!-- Price -->
+                            <div class="flex items-center justify-between">
+                                <span class="text-green-600 font-bold text-lg">
+                                    Ksh {{ product.price|floatformat:0|intcomma }}
+                                </span>
+                            </div>
+                            
+                            <!-- Add to Cart Form -->
+                            <!-- Improved form layout and spacing -->
+                            <form action="{% url 'cart_add' product.id %}" method="post" 
+                                  class="flex items-center gap-2">
+                                {% csrf_token %}
+                                <input type="number" name="quantity" value="1" min="1"
+                                    class="w-16 border rounded px-2 py-1 text-sm">
+                                <button type="submit" 
+                                        class="bg-blue-600 text-white px-3 py-1.5 rounded-lg hover:bg-blue-700 transition text-sm flex-1">
+                                    Add to Cart
+                                </button>
+                            </form>
+
+                            <!-- Admin Controls -->
+                            {% if request.user.is_staff %}
+                                <div class="flex gap-3 pt-2 border-t border-gray-100">
+                                    <a href="{% url 'update_product' pk=product.id %}" 
+                                       class="text-yellow-500 hover:text-yellow-700 text-sm font-semibold">
+                                        ✏️ Edit
+                                    </a>
+                                    <a href="{% url 'delete_product' pk=product.id %}" 
+                                       class="text-red-500 hover:text-red-700 text-sm font-semibold"
+                                       onclick="return confirm('Are you sure you want to delete this product?');">
+                                        🗑️ Delete
+                                    </a>
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="text-center text-gray-500">
+            No products available at the moment. Please check back later.
+        </p>
+    {% endif %}
+</div>
+
+<!-- Added custom CSS for line clamping if not available in your Tailwind build -->
+<style>
+.line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+</style>
+{% endblock %}

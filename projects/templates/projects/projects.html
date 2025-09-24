@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block title %}Projects{% endblock %}
+
+{% block content %}
+<!-- Swiper CSS -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.css"/>
+
+<div class="container mx-auto px-4 py-8">
+
+    <h1 class="text-3xl font-bold mb-8">Our Projects</h1>
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+        {% for project in projects %}
+        <div class="bg-white rounded-lg shadow-lg overflow-hidden transition transform hover:scale-[1.02]">
+
+            <!-- Project clickable area -->
+            <a href="{% url 'project_detail' project.pk %}" class="block group">
+
+                <!-- Swiper container -->
+                <div class="swiper project-swiper h-48">
+                    <div class="swiper-wrapper">
+                        {% for image in project.images.all %}
+                            <div class="swiper-slide">
+                                <img src="{{ image.image.url }}" alt="{{ project.title }}" class="w-full h-48 object-cover">
+                            </div>
+                        {% empty %}
+                            <div class="swiper-slide flex items-center justify-center h-48 bg-gray-200 text-gray-500">
+                                No Image
+                            </div>
+                        {% endfor %}
+                    </div>
+                    <!-- Pagination -->
+                    <div class="swiper-pagination"></div>
+                    <!-- Navigation arrows (optional) -->
+                    <div class="swiper-button-next"></div>
+                    <div class="swiper-button-prev"></div>
+                </div>
+
+                <div class="p-4">
+                    <h2 class="text-xl font-bold mb-2">{{ project.title }}</h2>
+                    <p class="text-gray-700">{{ project.description|safe|truncatewords:30 }}</p>
+                </div>
+            </a>
+
+            <!-- Staff-only buttons (now inside card but outside link) -->
+            {% if request.user.is_staff %}
+            <div class="p-4 border-t flex gap-2">
+                <a href="{% url 'edit_project' project.pk %}" 
+                   class="px-3 py-2 bg-yellow-500 hover:bg-yellow-600 text-white rounded-md shadow">
+                    ✏️ Edit
+                </a>
+                <form action="{% url 'delete_project' project.pk %}" method="POST" 
+                      onsubmit="return confirm('Are you sure you want to delete this project?');">
+                    {% csrf_token %}
+                    <button type="submit" 
+                            class="px-3 py-2 bg-red-600 hover:bg-red-700 text-white rounded-md shadow">
+                        🗑 Delete
+                    </button>
+                </form>
+            </div>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<!-- Swiper JS -->
+<script src="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.js"></script>
+<script>
+  // Initialize Swiper for all project cards
+  document.querySelectorAll('.project-swiper').forEach(swiperEl => {
+    new Swiper(swiperEl, {
+      loop: true,
+      autoplay: {
+        delay: 3000, // auto slide every 3s
+        disableOnInteraction: false,
+      },
+      pagination: {
+        el: swiperEl.querySelector('.swiper-pagination'),
+        clickable: true,
+      },
+      navigation: {
+        nextEl: swiperEl.querySelector('.swiper-button-next'),
+        prevEl: swiperEl.querySelector('.swiper-button-prev'),
+      },
+    });
+  });
+</script>
+{% endblock %}

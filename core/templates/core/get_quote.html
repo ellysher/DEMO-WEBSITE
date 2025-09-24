@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block title %}Home - My Website{% endblock %}
+
+{% block content %}
+     <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-gradient-to-br from-solar-navy to-blue-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <div class="text-white">
+                    <h2 class="text-4xl font-bold mb-6">Ready to Go Solar?</h2>
+                    <p class="text-xl text-blue-100 mb-8 leading-relaxed">
+                        Get your free, no-obligation solar consultation today. Our experts will assess your property and provide a customized solar solution that maximizes your savings.
+                    </p>
+                    <div class="space-y-6">
+                        <div class="flex items-center">
+                            <div class="bg-solar-orange p-3 rounded-lg mr-4">
+                                <i data-lucide="phone" class="h-6 w-6 text-white"></i>
+                            </div>
+                            <div>
+                                <div class="font-semibold">Call Us Today</div>
+                                <div class="text-blue-100">0711269679 | 0719265762 </div>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="bg-solar-orange p-3 rounded-lg mr-4">
+                                <i data-lucide="mail" class="h-6 w-6 text-white"></i>
+                            </div>
+                            <div>
+                                <div class="font-semibold">Email Us</div>
+                                <div class="text-blue-100">info@zaionsolarkenya.co.ke</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="bg-solar-orange p-3 rounded-lg mr-4">
+                                <i data-lucide="map-pin" class="h-6 w-6 text-white"></i>
+                            </div>
+                            <div>
+                                <div class="font-semibold">Visit Our Shop</div>
+                                <div class="text-blue-100">Thiha Plaza, 1st Floor, Shop F7, Duruma Road, Nairobi</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl p-8 shadow-2xl">
+                    <h3 class="text-2xl font-bold text-solar-navy mb-6">Get Your Free Quote</h3>
+                    <form method="POST" class="space-y-6">
+                        {% csrf_token %}
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">First Name</label>
+                                {{ form.first_name }}
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Last Name</label>
+                                {{ form.last_name }}
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
+                            {{ form.email }}
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Phone Number</label>
+                            {{ form.phone }}
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Location</label>
+                            {{ form.location }}
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Average Monthly Electric Bill</label>
+                            {{ form.monthly_bill }}
+                        </div>
+
+                        <button type="submit" class="w-full bg-solar-orange text-white py-4 rounded-lg text-lg font-semibold hover:bg-orange-600 transition duration-300 shadow-lg">
+                            Get My Free Quote
+                        </button>
+                        <p class="text-sm text-gray-500 text-center">
+                            By submitting this form, you agree to our privacy policy and terms of service.
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}

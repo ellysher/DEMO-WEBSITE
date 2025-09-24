@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="max-w-lg mx-auto bg-white p-6 rounded-lg shadow">
+    <h2 class="text-2xl font-bold mb-4">Add Product</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <!-- Product Name -->
+        <div class="mb-4">
+            {{ form.name.label_tag }}
+            {{ form.name }}
+        </div>
+
+        <!-- Product Image -->
+        <div class="form-group mb-4">
+            <label class="form-label block mb-2 font-semibold">Product Image</label>
+
+            <!-- Clickable upload area -->
+            <div class="image-upload-area cursor-pointer" id="imageUploadArea">
+                {% if form.instance.pk and form.instance.image %}
+                    <!-- Existing image -->
+                    <div class="relative">
+                        <img id="imagePreview" src="{{ form.instance.image.url }}" alt="Current Product Image"
+                             class="w-40 h-40 object-cover rounded-lg border border-gray-300">
+                        <div class="absolute inset-0 flex items-center justify-center bg-black bg-opacity-40 text-white opacity-0 hover:opacity-100 rounded-lg">
+                            <span>Click to change image</span>
+                        </div>
+                    </div>
+                {% else %}
+                    <!-- Placeholder -->
+                    <div class="flex flex-col items-center justify-center border-2 border-dashed border-gray-300 rounded-lg p-6 text-center w-40 h-40">
+                        <svg class="w-8 h-8 text-gray-400 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                  d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/>
+                        </svg>
+                        <span class="text-gray-600">Click to upload product image</span>
+                        <span class="text-xs text-gray-400">PNG, JPG up to 10MB</span>
+                    </div>
+                    <img id="imagePreview" class="hidden w-40 h-40 object-cover rounded-lg border border-gray-300" />
+                {% endif %}
+
+                <!-- Hidden file input -->
+                {{ form.image }}
+            </div>
+        </div>
+
+        <!-- Price -->
+        <div class="mb-4">
+            {{ form.price.label_tag }}
+            {{ form.price }}
+        </div>
+
+        <!-- Description -->
+        <div class="mb-4">
+            {{ form.description.label_tag }}
+            {{ form.description }}
+        </div>
+
+        <!-- Category -->
+        <div class="mb-4">
+            {{ form.category.label_tag }}
+            {{ form.category }}
+        </div>
+
+        <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded">Save</button>
+    </form>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const imageUploadArea = document.getElementById("imageUploadArea");
+    const fileInput = document.getElementById("id_image");
+    const previewImage = document.getElementById("imagePreview");
+
+    // Make area clickable
+    imageUploadArea.addEventListener("click", () => {
+        fileInput.click();
+    });
+
+    // Update preview on file select
+    fileInput.addEventListener("change", (event) => {
+        const file = event.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                previewImage.src = e.target.result;
+                previewImage.classList.remove("hidden");
+            };
+            reader.readAsDataURL(file);
+        }
+    });
+});
+</script>
+{% endblock %}

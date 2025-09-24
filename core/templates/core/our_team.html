@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<section class="py-20 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Page Title -->
+        <div class="text-center mb-12">
+            <h2 class="text-3xl font-extrabold text-solar-navy">Meet Our Team</h2>
+            <p class="mt-4 text-lg text-gray-600">
+                The leaders driving Zaion Solar Kenya's vision for a sustainable future.
+            </p>
+        </div>
+
+        <!-- Team Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <!-- CEO Card -->
+            <div class="bg-white shadow-lg rounded-2xl p-6 text-center hover:shadow-xl transition duration-300">
+                <img src="media/Reagan.jpg" alt="Reagan Geoffrey" class="w-40 h-40 mx-auto rounded-full object-cover mb-4">
+                <h3 class="text-xl font-bold text-solar-navy">Reagan Geoffrey</h3>
+                <p class="text-solar-orange font-semibold mb-4">Chief Executive Officer</p>
+                <p class="text-gray-600">
+                    Reagan oversees the overall strategy, vision, and growth of Zaion Solar Kenya. 
+                    With years of experience in the renewable energy industry, he ensures that the company delivers 
+                    top-quality products and services while maintaining strong customer relationships.
+                </p>
+            </div>
+
+            <!-- Director Card -->
+            <div class="bg-white shadow-lg rounded-2xl p-6 text-center hover:shadow-xl transition duration-300">
+                <img src="media/Consolata.jpg" alt="Consolata Njeri" class="w-40 h-40 mx-auto rounded-full object-cover mb-4">
+                <h3 class="text-xl font-bold text-solar-navy">Consolata Njeri</h3>
+                <p class="text-solar-orange font-semibold mb-4">Director</p>
+                <p class="text-gray-600">
+                    Consolata manages the operational and administrative functions of Zaion Solar Kenya. 
+                    She ensures smooth day-to-day operations, oversees project execution, and fosters a culture 
+                    of excellence within the team to meet our sustainability goals.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

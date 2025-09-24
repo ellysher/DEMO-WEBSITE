@@ -1,0 +1,315 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+{% block title %}SolarTech Solutions - Home{% endblock %}
+
+
+
+{% block content %}
+    <!-- Hero Section -->
+<section id="home" 
+    class="relative pt-16 min-h-screen flex items-center bg-cover bg-center" 
+    style="background-image: url('media/homepage1.png');">
+
+    <!-- Overlay -->
+    <div class="absolute inset-0 bg-black bg-opacity-50"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+        <!-- Top Center Text -->
+        <h2 class="absolute top-6 left-1/2 -translate-x-1/2 w-full text-center text-solar-orange text-4xl md:text-6xl font-bold leading-tight">
+            Empowering Your Future
+        </h2>
+        <br>
+        <br>
+        <br>
+        <br>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div class="space-y-8 text-white">
+                <h1 class="text-4xl md:text-6xl font-bold leading-tight">
+                    Save Up to <span class="text-solar-orange">100%</span> on Your Energy Bills
+                </h1>
+                <p class="text-xl font-bold leading-relaxed">
+                    We are a premier destination for solar energy solutions, offering top-of-the-line products and expert installation services.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <button class="bg-solar-orange text-white px-8 py-4 rounded-lg text-lg font-semibold hover:bg-orange-600 transition duration-300 shadow-lg">
+                       <a href="{% url 'get_quote' %}">Get Free Quote</a>
+                    </button>
+                    
+                </div>
+                
+            </div>
+
+            
+        </div>
+    </div>
+</section>
+
+
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Heading -->
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-solar-orange mb-4">Our Solar Solutions</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    From premium solar products to expert installation, we provide end-to-end solar solutions for your home or business.
+                </p>
+            </div>
+
+            <!-- Responsive Grid -->
+            <div class="grid gap-8 md:grid-cols-3">
+
+
+                <!-- Card 1 -->
+                 
+                <div class="bg-gradient-to-br from-green-50 to-white p-8 rounded-xl shadow-lg hover:shadow-xl transition duration-300">
+                    <!-- Image Slider -->
+                    <div class="relative w-full h-64 overflow-hidden rounded-lg mb-6">
+                        <div class="slider flex transition-transform duration-700 ease-in-out">
+                            <img src="/media/product1.jpg" alt="Maintenance & Support" class="w-full h-64 object-cover flex-shrink-0">
+                            <img src="/media/product2.jpg" alt="Maintenance & Support" class="w-full h-64 object-cover flex-shrink-0">
+                            <img src="/media/product3.jpeg" alt="Maintenance & Support" class="w-full h-64 object-cover flex-shrink-0">
+                        </div>
+                        <button class="absolute left-2 top-1/2 transform -translate-y-1/2 bg-white p-1 rounded-full shadow prevBtn">‹</button>
+                        <button class="absolute right-2 top-1/2 transform -translate-y-1/2 bg-white p-1 rounded-full shadow nextBtn">›</button>
+                    </div>
+
+                    <h3 class="text-2xl font-bold text-solar-orange mb-4">Premium Solar Products</h3>
+                    <p class="text-gray-600 mb-6">High-quality solar panels, inverters, and battery storage solutions for maximum energy efficiency.</p>
+                    <ul class="space-y-2 text-sm text-gray-600">
+                        <li class="flex items-center"><i data-lucide="check" class="h-4 w-4 text-green-500 mr-2"></i>Top-tier solar panels</li>
+                        <li class="flex items-center"><i data-lucide="check" class="h-4 w-4 text-green-500 mr-2"></i>Advanced inverters</li>
+                        <li class="flex items-center"><i data-lucide="check" class="h-4 w-4 text-green-500 mr-2"></i>Reliable battery storage</li>
+                    </ul>
+                </div>
+
+
+
+                
+                <!-- Card 2 -->
+                <div class="bg-gradient-to-br from-blue-50 to-white p-8 rounded-xl shadow-lg hover:shadow-xl transition duration-300">
+                    <!-- Image Slider -->
+                    <div class="relative w-full h-64 overflow-hidden rounded-lg mb-6">
+                        <div class="slider flex transition-transform duration-700 ease-in-out">
+                            <img src="media/solar1.jpg" alt="Solar Panel Installation" class="w-full h-64 object-cover flex-shrink-0">
+                            <img src="media/solar2.jpg" alt="Solar Panel Installation" class="w-full h-64 object-cover flex-shrink-0">
+                            <img src="media/solar3.jpg" alt="Solar Panel Installation" class="w-full h-64 object-cover flex-shrink-0">
+                        </div>
+                        <button class="absolute left-2 top-1/2 transform -translate-y-1/2 bg-white p-1 rounded-full shadow prevBtn">‹</button>
+                        <button class="absolute right-2 top-1/2 transform -translate-y-1/2 bg-white p-1 rounded-full shadow nextBtn">›</button>
+                    </div>
+
+                    <h3 class="text-2xl font-bold text-solar-orange mb-4">Solar Panel Installation</h3>
+                    <p class="text-gray-600 mb-6">
+                        Professional installation of high-efficiency solar panels with 25-year performance warranty and monitoring system.
+                    </p>
+                    <ul class="space-y-2 text-sm text-gray-600">
+                        <li class="flex items-center"><i data-lucide="check" class="h-4 w-4 text-green-500 mr-2"></i>Site assessment & design</li>
+                        <li class="flex items-center"><i data-lucide="check" class="h-4 w-4 text-green-500 mr-2"></i>Permit handling</li>
+                        <li class="flex items-center"><i data-lucide="check" class="h-4 w-4 text-green-500 mr-2"></i>Grid connection</li>
+                    </ul>
+                </div>
+
+                
+
+                <!-- Card 3 -->
+                <div class="bg-gradient-to-br from-yellow-50 to-white p-8 rounded-xl shadow-lg hover:shadow-xl transition duration-300">
+                    <!-- Image Slider -->
+                    <div class="relative w-full h-64 overflow-hidden rounded-lg mb-6">
+                        <div class="slider flex transition-transform duration-700 ease-in-out">
+                            <img src="media/installation1.jpg" alt="Battery Storage Solutions" class="w-full h-64 object-cover flex-shrink-0">
+                            <img src="media/installation2.jpg" alt="Battery Storage Solutions" class="w-full h-64 object-cover flex-shrink-0">
+                            <img src="media/installation3.jpg" alt="Battery Storage Solutions" class="w-full h-64 object-cover flex-shrink-0">
+                        </div>
+                        <button class="absolute left-2 top-1/2 transform -translate-y-1/2 bg-white p-1 rounded-full shadow prevBtn">‹</button>
+                        <button class="absolute right-2 top-1/2 transform -translate-y-1/2 bg-white p-1 rounded-full shadow nextBtn">›</button>
+                    </div>
+
+                    <h3 class="text-2xl font-bold text-solar-orange mb-4">Free Consultation, Quotation and Installation</h3>
+                    <p class="text-gray-600 mb-6">Get expert advice and a customized solar solution tailored to your needs.</p>
+                    <ul class="space-y-2 text-sm text-gray-600">
+                        <li class="flex items-center"><i data-lucide="check" class="h-4 w-4 text-green-500 mr-2"></i>Load assessment</li>
+                        <li class="flex items-center"><i data-lucide="check" class="h-4 w-4 text-green-500 mr-2"></i>System design</li>
+                        <li class="flex items-center"><i data-lucide="check" class="h-4 w-4 text-green-500 mr-2"></i>Site Evaluation</li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section id="benefits" class="py-20 bg-gradient-to-r from-solar-navy to-blue-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-white mb-4">Why Choose Solar Energy?</h2>
+                <p class="text-xl text-blue-100 max-w-3xl mx-auto">Discover the powerful benefits of switching to clean, renewable solar energy for your home or business.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="text-center">
+                    <div class="bg-solar-orange p-4 rounded-full w-20 h-20 mx-auto mb-6 flex items-center justify-center">
+                        <i data-lucide="dollar-sign" class="h-10 w-10 text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-4">Massive Cost Savings</h3>
+                    <p class="text-blue-100 leading-relaxed">Save up to 100% on your electricity bills and increase your property value by an average of 7%.</p>
+                    <div class="mt-4 text-solar-orange font-bold text-lg">Average savings: Ksh 115,000/year</div>
+                </div>
+                <div class="text-center">
+                    <div class="bg-solar-orange p-4 rounded-full w-20 h-20 mx-auto mb-6 flex items-center justify-center">
+                        <i data-lucide="leaf" class="h-10 w-10 text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-4">Environmental Impact</h3>
+                    <p class="text-blue-100 leading-relaxed">Reduce your carbon footprint by 3-4 tons of CO2 annually - equivalent to planting 100+ trees.</p>
+                    <div class="mt-4 text-solar-orange font-bold text-lg">100% Clean Energy</div>
+                </div>
+                <div class="text-center">
+                    <div class="bg-solar-orange p-4 rounded-full w-20 h-20 mx-auto mb-6 flex items-center justify-center">
+                        <i data-lucide="home" class="h-10 w-10 text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-4">Energy Independence</h3>
+                    <p class="text-blue-100 leading-relaxed">Generate your own power and protect yourself from rising utility costs and power outages.</p>
+                    <div class="mt-4 text-solar-orange font-bold text-lg">Industry Leading Product Warranty</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-4xl font-bold text-solar-navy mb-6">Trusted Solar Experts Since 2010</h2>
+                    <p class="text-lg text-gray-600 mb-6 leading-relaxed">
+                        With over 13 years of experience and 5,000+ successful installations, Zaion Solar Kenya is your trusted partner for premium solar energy systems. Our certified technicians and engineers ensure every installation meets the highest standards of quality and performance.
+                    </p>
+                    <div class="grid grid-cols-2 gap-6 mb-8">
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-solar-orange mb-2">5,000+</div>
+                            <div class="text-gray-600">Installations</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-solar-orange mb-2">13+</div>
+                            <div class="text-gray-600">Years Experience</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-solar-orange mb-2">98%</div>
+                            <div class="text-gray-600">Customer Satisfaction</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-solar-orange mb-2">10+</div>
+                            <div class="text-gray-600">Year Solar Panel Warranty</div>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-4">
+                        <div class="bg-white p-3 rounded-lg shadow-md">
+                            <img src="/media/EPRA.jpg?height=60&width=120" alt="NABCEP Certified" class="h-12">
+                            <div class="text-gray-600">EPRA Certified</div>
+                        </div>
+                        
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-solar-navy mb-4">What Our Customers Say</h2>
+                <p class="text-xl text-gray-600">Join thousands of satisfied customers who've made the switch to solar.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-gradient-to-br from-blue-50 to-white p-8 rounded-xl shadow-lg">
+                    <div class="flex items-center mb-4">
+                        <div class="flex text-yellow-400">
+                            <i data-lucide="star" class="h-5 w-5 fill-current"></i>
+                            <i data-lucide="star" class="h-5 w-5 fill-current"></i>
+                            <i data-lucide="star" class="h-5 w-5 fill-current"></i>
+                            <i data-lucide="star" class="h-5 w-5 fill-current"></i>
+                            <i data-lucide="star" class="h-5 w-5 fill-current"></i>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-6 italic">"Installed a 5kva system for my home with Zaion Solar. 
+                        Very professional in both installation and customer service. They also have good prices.
+                         Highly recommend guys! "</p>
+                    <div class="flex items-center">
+                        <img src="/placeholder.svg?height=50&width=50" alt="Ann Image" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <div class="font-semibold text-solar-navy">Ann Kamau</div>
+                            <div class="text-sm text-gray-500">Client, Nyeri</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-gradient-to-br from-orange-50 to-white p-8 rounded-xl shadow-lg">
+                    <div class="flex items-center mb-4">
+                        <div class="flex text-yellow-400">
+                            <i data-lucide="star" class="h-5 w-5 fill-current"></i>
+                            <i data-lucide="star" class="h-5 w-5 fill-current"></i>
+                            <i data-lucide="star" class="h-5 w-5 fill-current"></i>
+                            <i data-lucide="star" class="h-5 w-5 fill-current"></i>
+                            <i data-lucide="star" class="h-5 w-5 fill-current"></i>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-6 italic">"Love the hight quality equipment, 2 years now, still working like day 1"</p>
+                    <div class="flex items-center">
+                        <img src="/placeholder.svg?height=50&width=50" alt="David Image" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <div class="font-semibold text-solar-navy">David</div>
+                            <div class="text-sm text-gray-500">Client, Thika</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-gradient-to-br from-green-50 to-white p-8 rounded-xl shadow-lg">
+                    <div class="flex items-center mb-4">
+                        <div class="flex text-yellow-400">
+                            <i data-lucide="star" class="h-5 w-5 fill-current"></i>
+                            <i data-lucide="star" class="h-5 w-5 fill-current"></i>
+                            <i data-lucide="star" class="h-5 w-5 fill-current"></i>
+                            <i data-lucide="star" class="h-5 w-5 fill-current"></i>
+                            <i data-lucide="star" class="h-5 w-5 fill-current"></i>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-6 italic">"Our Experience with Zaion Solar couldn't have been easier or more professional. The staff explains everything clearly, giving various options to
+                        choose from both in terms of how much solar we wanted"</p>
+                    <div class="flex items-center">
+                        <img src="/placeholder.svg?height=50&width=50" alt="Beth Image" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <div class="font-semibold text-solar-navy">Beth Mwangi</div>
+                            <div class="text-sm text-gray-500">Client, Mombasa</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+ <script>
+    document.querySelectorAll('.slider').forEach((sliderContainer, cardIndex) => {
+        const slides = sliderContainer.querySelectorAll('img');
+        let index = 0;
+        
+        const showSlide = (i) => {
+            index = (i + slides.length) % slides.length;
+            sliderContainer.style.transform = `translateX(-${index * 100}%)`;
+        };
+
+        const prevBtn = sliderContainer.parentElement.querySelector('.prevBtn');
+        const nextBtn = sliderContainer.parentElement.querySelector('.nextBtn');
+
+        prevBtn.addEventListener('click', () => showSlide(index - 1));
+        nextBtn.addEventListener('click', () => showSlide(index + 1));
+
+        setInterval(() => showSlide(index + 1), 3000);
+    });
+ </script>
+
+
+
+{% endblock %}
